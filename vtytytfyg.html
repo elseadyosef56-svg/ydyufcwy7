@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yosef TST | منصة تقنية ليبية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050915;
+      --panel: #0c1224;
+      --panel-soft: #111a30;
+      --accent: #3ae0d5;
+      --accent-2: #f7b733;
+      --accent-3: #7c8cff;
+      --muted: #9fb2d0;
+      --text: #e9f1ff;
+      --glow: 0 15px 50px rgba(58, 224, 213, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Space Grotesk', 'Trebuchet MS', sans-serif;
+      background: radial-gradient(circle at 20% 20%, rgba(122, 163, 255, 0.12), transparent 30%),
+                  radial-gradient(circle at 80% 0%, rgba(58, 224, 213, 0.16), transparent 32%),
+                  linear-gradient(160deg, #040711 0%, #050915 40%, #040814 100%);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(247, 183, 51, 0.05), transparent 35%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: min(1200px, 92vw);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    header {
+      position: relative;
+      padding: 20px 0 80px;
+    }
+    nav {
+      position: sticky;
+      top: 14px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      margin-bottom: 26px;
+      background: rgba(12, 18, 36, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .brand .mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-3) 100%);
+      color: #04101c;
+      font-family: 'Unbounded', 'Space Grotesk', sans-serif;
+      box-shadow: var(--glow);
+    }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      padding: 8px 12px;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 15px;
+      transition: color 200ms ease, transform 200ms ease, background 200ms ease;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-2px);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+    h1 {
+      margin: 10px 0 12px;
+      font-size: clamp(28px, 3.2vw + 8px, 48px);
+      line-height: 1.3;
+      letter-spacing: -0.3px;
+    }
+    p.lead {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 720px;
+    }
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 16px 0 10px;
+    }
+    .btn-3d {
+      position: relative;
+      padding: 13px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(135deg, #44f0d8 0%, #75a0ff 50%, #f7b733 100%);
+      color: #04101c;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+      box-shadow: 0 18px 50px rgba(68, 240, 216, 0.28), 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+    .btn-3d:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 22px 60px rgba(68, 240, 216, 0.38), 0 18px 45px rgba(0, 0, 0, 0.35);
+      filter: saturate(1.1);
+    }
+    .btn-3d:active { transform: translateY(-2px); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      box-shadow: none;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .hero-visual {
+      position: relative;
+      padding: 18px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(58, 224, 213, 0.15), rgba(16, 27, 51, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--glow);
+      overflow: hidden;
+    }
+    .hero-visual::before, .hero-visual::after {
+      content: '';
+      position: absolute;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(247, 183, 51, 0.35), transparent 60%);
+      filter: blur(10px);
+      opacity: 0.55;
+    }
+    .hero-visual::before { top: -60px; left: -60px; }
+    .hero-visual::after { bottom: -70px; right: -30px; background: radial-gradient(circle, rgba(124, 140, 255, 0.45), transparent 60%); }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .card {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(12, 18, 36, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(58, 224, 213, 0.6);
+      background: rgba(12, 18, 36, 0.88);
+    }
+    .metric {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .metric small { color: var(--muted); font-size: 12px; }
+    .muted { color: var(--muted); font-size: 15px; }
+    .graph {
+      height: 120px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+    .bar {
+      flex: 1;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(58, 224, 213, 0.85), rgba(124, 140, 255, 0.6));
+      box-shadow: var(--glow);
+      transition: height 480ms ease, transform 300ms ease;
+    }
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .progress {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+    .progress span {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 350ms ease;
+    }
+    section { padding: 64px 0; position: relative; }
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 2.4vw + 6px, 34px);
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      margin-top: 18px;
+    }
+    .tilt {
+      perspective: 900px;
+    }
+    .tilt .card { transform-style: preserve-3d; }
+    .cs50 {
+      background: linear-gradient(120deg, rgba(124, 140, 255, 0.22), rgba(12, 18, 36, 0.9));
+      border-color: rgba(124, 140, 255, 0.6);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(58, 224, 213, 0.12);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      border: 1px solid rgba(58, 224, 213, 0.4);
+    }
+    .list {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .list li {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .mono {
+      font-family: 'Unbounded', 'Space Grotesk', sans-serif;
+      letter-spacing: 0.2px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-item {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .tile {
+      position: relative;
+      height: 220px;
+      border-radius: 18px;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      transform: translateZ(0);
+      transition: transform 260ms ease, filter 260ms ease;
+    }
+    .tile::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent, rgba(5, 9, 21, 0.8));
+    }
+    .tile:hover {
+      transform: translateY(-8px) scale(1.01);
+      filter: saturate(1.1);
+    }
+    .tile .caption {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      left: 12px;
+      z-index: 1;
+    }
+    footer {
+      padding: 28px 0 60px;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: 36px;
+    }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 500ms ease, transform 500ms ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 960px) {
+      nav { position: static; }
+      .hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="mark">YST</div>
+          <div>
+            <div class="mono">Yosef TST</div>
+            <small class="muted">منصة تقنية ليبية</small>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#tracks">المسارات</a>
+          <a href="#cs50">CS50 Libya</a>
+          <a href="#services">الخدمات</a>
+          <a href="#contact">تواصل</a>
+        </div>
+      </nav>
+
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="tagline">Yosef TST — التكنولوجيا تبدأ من هنا</span>
+          <h1>منصة تكنولوجية ليبية تقود ثورة البرمجة، الذكاء الاصطناعي، وتجربة الاستخدام المتطورة.</h1>
+          <p class="lead">واجهة أمامية محسّنة مدعومة بعناصر تفاعلية: أزرار عائمة ثلاثية الأبعاد، انتقالات سلسة، لوحات معلومات ديناميكية، وصور احترافية لمشاريع واقعية.</p>
+          <div class="cta-row">
+            <button class="btn-3d">ابدأ مشروعك الآن</button>
+            <button class="btn-3d btn-ghost">تعرف على YST</button>
+          </div>
+          <div class="cta-row">
+            <span class="pill">مقالات علوم الحاسوب والذكاء الاصطناعي</span>
+            <span class="pill">تحليلات تقنية وبنى رقمية</span>
+            <span class="pill">محتوى تعليمي متقدم للمواهب الليبية</span>
+          </div>
+        </div>
+
+        <div class="hero-visual tilt">
+          <div class="stat-grid">
+            <div class="card">
+              <div class="muted">موثوقية الأنظمة</div>
+              <div class="metric counter" data-target="99.97" data-suffix="%">0%</div>
+              <div class="progress"><span style="width: 96%;"></span></div>
+              <small class="muted">تحت ضغط مرور ذروة البيانات</small>
+            </div>
+            <div class="card">
+              <div class="muted">أداء الواجهة</div>
+              <div class="graph" id="graph">
+                <div class="bar" style="height: 60%;"></div>
+                <div class="bar" style="height: 80%;"></div>
+                <div class="bar" style="height: 70%;"></div>
+                <div class="bar" style="height: 90%;"></div>
+                <div class="bar" style="height: 65%;"></div>
+              </div>
+              <small class="muted">تحسين سرعة وسلاسة الانتقالات</small>
+            </div>
+            <div class="card">
+              <div class="muted">نبض CS50 Libya</div>
+              <div class="metric"><span class="counter" data-target="350">0</span><small> متعلم/ة</small></div>
+              <div class="progress"><span style="width: 72%;" id="cs50-progress"></span></div>
+              <small class="muted">تهيئة منهج هارفارد بمعايير عالمية</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="dashboard">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="badge">لوحات معلومات ديناميكية</div>
+            <h2>Front-End Enhanced UI مع تفاعل آني وتحليلات حية.</h2>
+            <p class="muted">لوحات حية لقرارات أسرع: أداء لحظي، تفاعل مستخدمين، وتحليلات مشاريع واقعية.</p>
+          </div>
+          <button class="btn-3d btn-ghost">استعرض نماذج المشاريع</button>
+        </div>
+        <div class="dashboard reveal">
+          <div class="card">
+            <div class="muted">مؤشر الأداء الفوري</div>
+            <div class="metric"><span class="counter" data-target="1200">0</span><small> حدث/ث</small></div>
+            <div class="progress"><span id="uptime-bar" style="width: 68%;"></span></div>
+            <small class="muted">تدفق بيانات الذكاء الاصطناعي والبنى الرقمية</small>
+          </div>
+          <div class="card">
+            <div class="muted">تفاعل المستخدمين</div>
+            <div class="metric">+<span class="counter" data-target="42">0</span>%</div>
+            <div class="list">
+              <li>Hover ثلاثي الأبعاد يرفع التفاعل</li>
+              <li>إشعارات فورية وتجربة سلسة</li>
+              <li>تحسينات سرعة التحميل عبر كود خفيف</li>
+            </div>
+          </div>
+          <div class="card">
+            <div class="muted">لوحة مشاريع واقعية</div>
+            <ul class="list">
+              <li>منصات ويب موجهة للبيانات والتحليلات</li>
+              <li>أنظمة ذكاء اصطناعي لدعم القرار</li>
+              <li>تصاميم UX/UI عالية التجربة</li>
+            </ul>
+            <div class="progress"><span id="project-bar" style="width: 55%;"></span></div>
+            <small class="muted">صور احترافية عالية الدقة مدمجة مع كل مشروع.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracks">
+      <div class="container reveal">
+        <div class="section-header">
+          <div>
+            <div class="badge">مسارات تقنية عميقة</div>
+            <h2>مقالات علوم الحاسوب، تحليلات تقنية، ومحتوى تعليمي متقدم للمواهب الليبية.</h2>
+          </div>
+          <button class="btn-3d">انضم للمسار</button>
+        </div>
+        <div class="grid">
+          <div class="card tilt">
+            <h3>علوم الحاسوب والذكاء الاصطناعي</h3>
+            <p class="muted">مقالات متخصصة تعمّق فهم الخوارزميات، نظم الذكاء الاصطناعي، والنماذج التنبؤية.</p>
+            <div class="progress"><span style="width: 78%;"></span></div>
+          </div>
+          <div class="card tilt">
+            <h3>تحليلات تطوير البرمجيات</h3>
+            <p class="muted">بنى تحتية رقمية، خطوط نشر مستمرة، وتطوير أنظمة موثوقة في بيئات الإنتاج.</p>
+            <div class="progress"><span style="width: 84%; background: linear-gradient(90deg, #f7b733, #ff7f50);"></span></div>
+          </div>
+          <div class="card tilt">
+            <h3>محتوى تعليمي متقدم</h3>
+            <p class="muted">مختبرات عملية تدعم المواهب الليبية للوصول إلى معايير أكاديمية دولية.</p>
+            <div class="progress"><span style="width: 91%; background: linear-gradient(90deg, #3ae0d5, #7c8cff);"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cs50">
+      <div class="container reveal">
+        <div class="card cs50">
+          <div class="section-header">
+            <div>
+              <div class="badge">CS50 Libya</div>
+              <h2>مبادرة لإدخال منهج CS50 (هارفارد) إلى ليبيا.</h2>
+              <p class="muted">رفع كفاءة المتعلمين وتمكينهم من دخول سوق البرمجة العالمي بمعايير أكاديمية دولية.</p>
+            </div>
+            <button class="btn-3d">سجل الآن</button>
+          </div>
+          <div class="two-col">
+            <div>
+              <ul class="list">
+                <li>محاضرات تفاعلية بالعربية مع أمثلة عملية.</li>
+                <li>مختبرات خوارزميات، هياكل بيانات، وأمن المعلومات.</li>
+                <li>إرشاد مهني لربط المتدربين بسوق العمل العالمي.</li>
+              </ul>
+            </div>
+            <div class="timeline">
+              <div class="timeline-item">
+                <strong>2024</strong>
+                <p class="muted">الإطلاق التجريبي + 350 متعلم/ة.</p>
+              </div>
+              <div class="timeline-item">
+                <strong>2025</strong>
+                <p class="muted">توسيع مسارات الذكاء الاصطناعي والتطوير السحابي.</p>
+              </div>
+              <div class="timeline-item">
+                <strong>المستقبل</strong>
+                <p class="muted">مراكز تدريب حضورية وربط بالمشاريع الليبية الناشئة.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container reveal">
+        <div class="section-header">
+          <div>
+            <div class="badge">يوسف الصيد</div>
+            <h2>مبرمج وباحث في تكنولوجيا المعلومات والذكاء الاصطناعي.</h2>
+            <p class="muted">متخصص في بناء المشاريع الرقمية، تطوير البرمجيات، وتجربة المستخدم مع تمكين الشباب الليبي بالمعرفة الأكاديمية والتطبيق العملي.</p>
+          </div>
+          <button class="btn-3d btn-ghost">تواصل مباشرة</button>
+        </div>
+        <div class="two-col">
+          <div class="card tilt">
+            <h3>YST — إطار استراتيجي</h3>
+            <p class="muted">أول شركة ليبية تعمل بإطار استراتيجي لدخول مجالات تكنولوجيا المعلومات، البرمجة، والذكاء الاصطناعي.</p>
+            <ul class="list">
+              <li>منهجية بحثية + تنفيذ هندسي عملي</li>
+              <li>تطبيقات تعتمد على البيانات والتحليلات</li>
+              <li>بيئة رقمية محلية تنافسية بمعايير عالمية</li>
+            </ul>
+          </div>
+          <div class="card tilt">
+            <h3>خدمات المنصة</h3>
+            <ul class="list">
+              <li>تطوير مواقع الويب وتطبيقات الويب</li>
+              <li>أنظمة ذكاء اصطناعي وتحليل بيانات</li>
+              <li>تصميم منصات UX/UI عالية التجربة</li>
+              <li>دورات تدريبية تقنية متخصصة</li>
+              <li>دعم تقني واستشارات استراتيجية</li>
+            </ul>
+            <div class="progress"><span style="width: 88%;"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container reveal">
+        <div class="section-header">
+          <div>
+            <div class="badge">تجربة بصرية قوية</div>
+            <h2>ألوان تقنية عميقة عالية التباين، انتقالات Smooth، ومكونات تفاعلية.</h2>
+          </div>
+          <button class="btn-3d">ابدأ رحلة التحول</button>
+        </div>
+        <div class="grid">
+          <div class="card tilt">
+            <h3>واجهات عائمة</h3>
+            <p class="muted">أزرار Hover ثلاثية الأبعاد مع تأثيرات ظل وضوء تعزز الإحساس بالتفاعل.</p>
+          </div>
+          <div class="card tilt">
+            <h3>انتقالات سلسة</h3>
+            <p class="muted">تجربة خالية من التقطيع بفضل أنماط Motion دقيقة ومضبوطة.</p>
+          </div>
+          <div class="card tilt">
+            <h3>لوحات حية</h3>
+            <p class="muted">بيانات حقيقية مصورة ببطاقات ديناميكية تتغير مع نبض المشروع.</p>
+          </div>
+          <div class="card tilt">
+            <h3>صور واقعية</h3>
+            <p class="muted">صور احترافية عالية الدقة تضع المشاريع في سياق بصري واضح.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container reveal">
+        <div class="section-header">
+          <div>
+            <div class="badge">نماذج مشاريع</div>
+            <h2>لقطات حقيقية لمنصات ويب وذكاء اصطناعي.</h2>
+          </div>
+          <button class="btn-3d btn-ghost">شاهد التفاصيل</button>
+        </div>
+        <div class="gallery">
+          <div class="tile" style="background-image: url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80');">
+            <div class="caption">
+              <div class="pill">لوحات بيانات</div>
+              <strong>Dashboard: تحليلات فورية</strong>
+            </div>
+          </div>
+          <div class="tile" style="background-image: url('https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=1200&q=80');">
+            <div class="caption">
+              <div class="pill">ذكاء اصطناعي</div>
+              <strong>محرك توصية وتنبؤ</strong>
+            </div>
+          </div>
+          <div class="tile" style="background-image: url('https://images.unsplash.com/photo-1525182008055-f88b95ff7980?auto=format&fit=crop&w=1200&q=80');">
+            <div class="caption">
+              <div class="pill">تجربة مستخدم</div>
+              <strong>منصات تعليمية تفاعلية</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container reveal">
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <div class="badge">تواصل ومواعيد</div>
+              <h2>من 12 صباحًا إلى 12 ليلًا يوميًا (ما عدا الجمعة).</h2>
+              <p class="muted">جاهزون لبناء بيئة رقمية تنافسية، تطوير مشاريع ذكاء اصطناعي، وتصميم واجهات UX/UI عالية الأداء.</p>
+            </div>
+            <button class="btn-3d">تواصل الآن</button>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <strong>📞 الهاتف</strong>
+              <p class="muted">0915166502</p>
+            </div>
+            <div class="card">
+              <strong>📧 البريد</strong>
+              <p class="muted">elseadyosef56@gmail.com</p>
+            </div>
+            <div class="card">
+              <strong>🕑 المواعيد</strong>
+              <p class="muted">12 صباحًا - 12 ليلًا | الجمعة إجازة</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Yosef TST — YST | منصة ليبية لتكنولوجيا المعلومات والذكاء الاصطناعي.
+    </div>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // Counter animation
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter => {
+      const target = parseFloat(counter.dataset.target);
+      const suffix = counter.dataset.suffix || (counter.textContent.includes('%') ? '%' : '');
+      const useDecimals = counter.dataset.target.includes('.');
+      const duration = 1200;
+      const start = performance.now();
+      const animate = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const value = target * progress;
+        counter.textContent = (useDecimals ? value.toFixed(2) : Math.round(value)) + suffix;
+        if (progress < 1) requestAnimationFrame(animate);
+      };
+      requestAnimationFrame(animate);
+    });
+
+    // Dynamic bars and dashboard pulses
+    const bars = document.querySelectorAll('#graph .bar');
+    const uptimeBar = document.getElementById('uptime-bar');
+    const projectBar = document.getElementById('project-bar');
+    const cs50Bar = document.getElementById('cs50-progress');
+    const dataStates = [
+      { bars: [60, 82, 72, 90, 68], uptime: 68, project: 55, cs50: 72 },
+      { bars: [70, 86, 78, 92, 74], uptime: 74, project: 62, cs50: 76 },
+      { bars: [80, 92, 84, 95, 78], uptime: 81, project: 70, cs50: 82 },
+      { bars: [72, 88, 80, 94, 76], uptime: 76, project: 66, cs50: 79 }
+    ];
+    let stateIndex = 0;
+    setInterval(() => {
+      stateIndex = (stateIndex + 1) % dataStates.length;
+      const state = dataStates[stateIndex];
+      bars.forEach((bar, i) => {
+        bar.style.height = state.bars[i] + '%';
+        bar.style.transform = 'translateY(-4px)';
+        setTimeout(() => bar.style.transform = 'translateY(0)', 200);
+      });
+      uptimeBar.style.width = state.uptime + '%';
+      projectBar.style.width = state.project + '%';
+      cs50Bar.style.width = state.cs50 + '%';
+    }, 3200);
+
+    // Subtle tilt effect
+    document.querySelectorAll('.tilt').forEach(wrap => {
+      const card = wrap.querySelector('.card') || wrap;
+      wrap.addEventListener('mousemove', (e) => {
+        const rect = wrap.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        card.style.transform = `rotateY(${x / 40}deg) rotateX(${ -y / 40}deg) translateY(-4px)`;
+      });
+      wrap.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateY(0) rotateX(0) translateY(0)';
+      });
+    });
+  </script>
+</body>
+</html>
